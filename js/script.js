@@ -599,3 +599,27 @@ if (reelsTrack) {
         if (window.lucide) lucide.createIcons();
     }
 }
+
+/* =========================
+   PRELOADER
+========================= */
+
+window.addEventListener("load", () => {
+  const preloader = document.getElementById("preloader");
+  const progress = document.getElementById("loaderProgress");
+  const percentage = document.getElementById("loaderPercent");
+
+  if (!preloader || !progress || !percentage) return;
+
+  progress.style.width = "100%";
+  percentage.textContent = "100%";
+
+  setTimeout(() => {
+    preloader.classList.add("loader-hidden");
+
+    setTimeout(() => {
+      preloader.remove();
+    }, 850);
+  }, 400);
+});
+
