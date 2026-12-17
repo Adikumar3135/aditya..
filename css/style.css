@@ -4016,3 +4016,92 @@ body {
         animation: reelsMove 32s linear infinite !important;
     }
 }
+
+/* =========================
+   PREMIUM PRELOADER
+========================= */
+
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #11110f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#preloader.loader-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-content {
+  width: min(320px, 80%);
+  text-align: center;
+}
+
+.loader-logo {
+  font-size: 100px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  animation: logoReveal 1.2s ease infinite alternate;
+}
+
+.loader-logo span {
+  color: #ef4444;
+}
+
+.loader-brand {
+  margin-top: 15px;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 5px;
+  font-weight: 700;
+}
+
+.loader-brand span {
+  color: #ef4444;
+}
+
+.loader-line {
+  width: 100%;
+  height: 3px;
+  background: #333;
+  margin-top: 35px;
+  overflow: hidden;
+}
+
+#loaderProgress {
+  width: 0%;
+  height: 100%;
+  background: #ef4444;
+  transition: width 0.2s ease;
+}
+
+.loader-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  color: #999;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+#loaderPercent {
+  color: #ef4444;
+}
+
+@keyframes logoReveal {
+  from {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
